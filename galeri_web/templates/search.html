@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>GALERİ V1 - Ara</title>
+  <style>
+    body{background:#0b0b0f;color:#eaeaf2;font-family:Arial;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center}
+    .box{width:780px;background:#11111a;border:1px solid #2a2a3a;border-radius:14px;padding:24px}
+    h1{margin:0 0 6px;color:#b400ff;letter-spacing:1px}
+    .sig{color:#58ff7b;margin-bottom:14px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #2a2a3a;background:#0d0d14;color:#fff}
+    button{margin-top:12px;padding:12px;border:0;border-radius:10px;background:#b400ff;color:#fff;font-weight:700;cursor:pointer}
+    .result{margin-top:16px;border-top:1px solid #2a2a3a;padding-top:16px;color:#cfcfe6}
+    code{color:#58ff7b}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>GALERİ V1</h1>
+    <div class="sig">Developer by Ormez</div>
+
+    <form method="post">
+      <div class="grid">
+        <input name="marka" placeholder="Marka" required>
+        <input name="model" placeholder="Model" required>
+
+        <select name="boyali">
+          <option value="farketmez">Boya: Farketmez</option>
+          <option value="boyasiz">Sadece Boyasız</option>
+          <option value="boyali">Boyası var</option>
+        </select>
+
+        <select name="agir_hasar">
+          <option value="farketmez">Ağır Hasar: Farketmez</option>
+          <option value="yok">Ağır hasar yok</option>
+          <option value="var">Ağır hasar var</option>
+        </select>
+
+        <input name="km_min" placeholder="Min KM">
+        <input name="km_max" placeholder="Max KM">
+
+        <input name="il" placeholder="İl">
+        <input name="ilce" placeholder="İlçe (opsiyonel)">
+      </div>
+      <button type="submit">ARA</button>
+    </form>
+
+    {% if basarili %}
+      <div class="result">
+        <div>Kaydedilen arama parametreleri:</div>
+        <pre><code>{{ sonuc }}</code></pre>
+        <div>Sonraki adım: bunu ilan sitesine bağlayıp en ucuz linkleri döndüreceğiz.</div>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
